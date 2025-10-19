@@ -12,6 +12,11 @@ nordvpn set technology ${TECHNOLOGY:-NordLynx}
 
 # Configue local network and routing allow list
 if [[ -n ${MESHNET} ]]; then
+  # Set nickname of this instance on the Meshnet network
+  if [[ -n ${NICKNAME} ]]; then
+    nordvpn meshnet set nickname ${NICKNAME}
+  fi
+
   allowedLocalHosts=${ALLOWROUTE}
   if [[ -n ${allowedLocalHosts} ]]; then
     IFS=',' read -ra allowed <<< "$allowedLocalHosts"
